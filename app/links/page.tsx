@@ -22,10 +22,13 @@ export const metadata: Metadata = {
 export default async function LinksPage() {
   const videos = await getLatestVideos(1);
   const latestVideo = videos[0] ?? null;
+  const showElgatoPromo = isElgatoPromoActive();
 
   return (
     <div style={{ minHeight: "100vh", background: "#EAEAEA", padding: "2rem 1.25rem 4rem", display: "flex", flexDirection: "column", alignItems: "center" }}>
       <div style={{ width: "100%", maxWidth: "440px" }}>
+
+        {showElgatoPromo && <ElgatoBlackFridayPromo />}
 
         {/* ── Profile ── */}
         <div style={{ display: "flex", alignItems: "flex-end", gap: "1.25rem", marginBottom: "1.25rem" }}>
@@ -246,6 +249,68 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
       color: "#888", textTransform: "uppercase", letterSpacing: "2px", marginBottom: "0.75rem" }}>
       {children}
     </h2>
+  );
+}
+
+// The offer runs through Nov 30 (Madrid time). With ISR (revalidate 3600) the block can linger up to ~1h past midnight.
+const ELGATO_PROMO_END = new Date("2026-12-01T00:00:00+01:00");
+
+function isElgatoPromoActive() {
+  return Date.now() < ELGATO_PROMO_END.getTime();
+}
+
+function ElgatoBlackFridayPromo() {
+  return (
+    <section aria-label="Black Friday en Elgato" style={{ marginBottom: "1.75rem", background: "#1A1A1A",
+      border: "3px solid #1A1A1A", borderRadius: "4px", boxShadow: "4px 4px 0 #FFCC00", padding: "1rem 1.125rem" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", marginBottom: "0.75rem" }}>
+        <Image src="/logo-elgato.webp" alt="Elgato" width={86} height={24} priority
+          style={{ display: "block", width: 86, height: 24, objectFit: "contain", filter: "invert(1)" }} />
+        <span style={{ fontFamily: "'Space Mono', monospace", fontWeight: 700, fontSize: "0.65rem", color: "#1A1A1A",
+          background: "#FFCC00", padding: "2px 8px", borderRadius: "3px", letterSpacing: "1px", textTransform: "uppercase" }}>
+          Black Friday
+        </span>
+      </div>
+
+      <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 800, fontSize: "1.5rem", color: "#fff",
+        lineHeight: 1.15, margin: "0 0 0.4rem" }}>
+        Hasta un <span style={{ color: "#FFCC00" }}>30&nbsp;%</span> de descuento en Elgato
+      </p>
+      <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.68rem", color: "#BBB", lineHeight: 1.6, margin: "0 0 1rem" }}>
+        Stream Deck y más productos para tu setup. Hasta el 30 de noviembre.
+      </p>
+
+      <a href="https://e.lga.to/p/black-friday-2026" target="_blank" rel="sponsored noopener noreferrer"
+        className="links-btn" style={{ display: "block", textDecoration: "none", marginBottom: "0.75rem" }}>
+        <div style={{ background: "#FFCC00", borderRadius: "4px", boxShadow: "3px 3px 0 #fff", padding: "0.65rem 0.875rem",
+          textAlign: "center", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 800, fontSize: "0.95rem", color: "#1A1A1A" }}>
+          Ver ofertas <span aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="https://marketplace.elgato.com/promo/black-friday" target="_blank" rel="sponsored noopener noreferrer"
+        className="links-btn" style={{ display: "block", textDecoration: "none" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", background: "#262626", border: "2px solid #555",
+          borderRadius: "4px", boxShadow: "3px 3px 0 #555", padding: "0.6rem 0.75rem" }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "#fff", lineHeight: 1.3 }}>
+              Plugins de Elgato Marketplace
+            </div>
+            <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.62rem", color: "#BBB", marginTop: "2px" }}>
+              Por primera vez con descuento
+            </div>
+          </div>
+          <span style={{ fontFamily: "'Space Mono', monospace", fontWeight: 700, fontSize: "0.72rem", color: "#1A1A1A",
+            background: "#FFCC00", padding: "3px 8px", borderRadius: "3px", letterSpacing: "1px", flexShrink: 0 }}>
+            BLACKFRIDAY
+          </span>
+        </div>
+      </a>
+
+      <p style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.6rem", color: "#888", margin: "0.875rem 0 0" }}>
+        Colaboración pagada con Elgato
+      </p>
+    </section>
   );
 }
 
